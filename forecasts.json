@@ -1,0 +1,125 @@
+[
+  {
+    "decisionId": "dafa1914115d7339fdae5405922369f176d0c9bbafbe22a127d7302da9c7fad9",
+    "dataMode": "synthetic fixture",
+    "runtime": "Deterministic rules. No live model calls.",
+    "question": {
+      "id": "SC01-SYN-A1-28D",
+      "title": "Will SYN-A1 outperform SYN-INDEX over 28 days?",
+      "assetId": "SYN-A1",
+      "benchmarkId": "SYN-INDEX",
+      "comparisonKey": "synthetic-index-relative-28d",
+      "cutoff": "2032-04-02T16:00:00Z",
+      "deadline": "2032-04-30T16:00:00Z",
+      "horizonDays": 28,
+      "resolution": "Compare simple returns using positive synthetic closing marks at the cutoff and deadline. SYN-A1 must beat SYN-INDEX strictly. A tie resolves to No. A missing required close leaves the question unresolved."
+    },
+    "outcome": null,
+    "baselineProbability": 0.6,
+    "probability": 0.6,
+    "baseline": {
+      "mode": "Synthetic past-only event rate (Laplace smoothed)",
+      "probabilityBps": 6000,
+      "successes": 5,
+      "samples": 8,
+      "eligibleIds": [
+        "SYN-H01",
+        "SYN-H02",
+        "SYN-H03",
+        "SYN-H04",
+        "SYN-H05",
+        "SYN-H06",
+        "SYN-H07",
+        "SYN-H08"
+      ],
+      "excludedIds": [
+        "SYN-H09"
+      ]
+    },
+    "adjudication": {
+      "reason": "Retain the strongest eligible positive and negative drivers. Opposing moves offset and repeated evidence earns no extra weight.",
+      "uncertainty": "The registers support the disclosed conditions. Their effect on excess returns has no empirical estimate in this fixture.",
+      "appliedEvidence": [
+        "SYN-A1/signed-orders/72/percent-order-coverage/affirmed/factual/-",
+        "SYN-A1/input-costs/14/percent-input-cost-inflation/affirmed/factual/-"
+      ],
+      "rawMoveBps": 0,
+      "appliedMoveBps": 0,
+      "arithmetic": "6000 + (200) + (-200) basis points before policy and probability bounds"
+    },
+    "sources": [
+      {
+        "id": "SYN-A1/signed-orders/72/percent-order-coverage/affirmed/factual/-",
+        "claim": {
+          "assetId": "SYN-A1",
+          "kind": "signed-orders",
+          "percentage": 72,
+          "unit": "percent-order-coverage",
+          "polarity": "affirmed",
+          "modality": "factual",
+          "reportedOn": "2032-03-31",
+          "occurredOn": null
+        },
+        "citation": {
+          "sourceId": "SYN-D01",
+          "revision": "1",
+          "start": 22,
+          "end": 67,
+          "publisherId": "SYN-ISSUER-REGISTER",
+          "publishedAt": "2032-03-31T14:55:00Z",
+          "availableAt": "2032-03-31T15:00:00Z",
+          "locator": "fixtures/synthetic.mjs#SYN-D01",
+          "quote": "SYN-A1 reported signed order coverage of 72%.",
+          "canonicalText": "Operating release · 🗂\nSYN-A1 reported signed order coverage of 72%.\nCoverage applies to the next reporting period."
+        },
+        "checks": {
+          "structural": true,
+          "semantic": true,
+          "eligible": true
+        },
+        "effect": {
+          "scope": "forecast",
+          "moveBps": 200,
+          "rule": "SIGNED_ORDER_COVERAGE",
+          "description": "Order coverage of at least 65% supports the upside case."
+        }
+      },
+      {
+        "id": "SYN-A1/input-costs/14/percent-input-cost-inflation/affirmed/factual/-",
+        "claim": {
+          "assetId": "SYN-A1",
+          "kind": "input-costs",
+          "percentage": 14,
+          "unit": "percent-input-cost-inflation",
+          "polarity": "affirmed",
+          "modality": "factual",
+          "reportedOn": "2032-03-31",
+          "occurredOn": null
+        },
+        "citation": {
+          "sourceId": "SYN-D02",
+          "revision": "1",
+          "start": 15,
+          "end": 59,
+          "publisherId": "SYN-ISSUER-REGISTER",
+          "publishedAt": "2032-03-31T14:58:00Z",
+          "availableAt": "2032-03-31T15:00:00Z",
+          "locator": "fixtures/synthetic.mjs#SYN-D02",
+          "quote": "SYN-A1 reported input cost inflation of 14%.",
+          "canonicalText": "Costs appendix\nSYN-A1 reported input cost inflation of 14%.\nThe comparison uses the prior reporting period."
+        },
+        "checks": {
+          "structural": true,
+          "semantic": true,
+          "eligible": true
+        },
+        "effect": {
+          "scope": "forecast",
+          "moveBps": -200,
+          "rule": "INPUT_COST_PRESSURE",
+          "description": "Input cost inflation of at least 12% supports the downside case."
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,12 @@
+{
+  "version": "SC01-project-policy-v1",
+  "issuerCapBps": 2000,
+  "sectorCapBps": 4000,
+  "grossCapBps": 8000,
+  "stressCeilingBps": 600,
+  "drawdownTriggerBps": 1000,
+  "broadShockBps": 1000,
+  "issuerShockBps": 2500,
+  "sectorShockBps": 2000,
+  "forecastMoveCapBps": 500
+}

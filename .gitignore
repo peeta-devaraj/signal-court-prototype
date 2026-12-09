@@ -1,0 +1,5 @@
+node_modules/
+*.log
+.handbook-review.png
+.sc02-local/
+.sc03-publication/

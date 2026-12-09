@@ -1,0 +1,136 @@
+{
+  "id": "0bf1864b806656903f2a9781725db19720e1e53b8a49692355f825a2db1cec85",
+  "type": "accepted-rerun",
+  "sequence": 2,
+  "dataMode": "synthetic fixture",
+  "runtime": "Deterministic rules. No live model calls.",
+  "datasetHash": "e3b331a1b78570c5eb6a83c52725c2f22e15e7c8d4ac3ead2f9be7b13985b24b",
+  "policyHash": "b4b5cb1cc8669baa96a222744d4ffe20386665897a19466a9dbe83d178d9e26a",
+  "originalId": "dafa1914115d7339fdae5405922369f176d0c9bbafbe22a127d7302da9c7fad9",
+  "forecastCutoff": "2032-04-02T16:00:00Z",
+  "evidenceReviewAt": "2032-04-06T16:00:00Z",
+  "input": {
+    "text": "SYN-B2 confirmed a trading suspension in its primary market.",
+    "hash": "5822cf2d4b13b9dea195ea69f8d249f56aea3042aefe633f8c36d376e0bd5052",
+    "provenance": "Unverified paste",
+    "kind": "free-text"
+  },
+  "accepted": true,
+  "reason": "ADMITTED",
+  "interpretation": {
+    "claim": {
+      "assetId": "SYN-B2",
+      "kind": "trading-suspension",
+      "percentage": null,
+      "unit": null,
+      "polarity": "affirmed",
+      "modality": "factual",
+      "reportedOn": null,
+      "occurredOn": null
+    },
+    "reason": "INTERPRETED"
+  },
+  "verificationExecutions": [],
+  "verification": {
+    "id": "SYN-B2/trading-suspension/-/-/affirmed/factual/-",
+    "claim": {
+      "assetId": "SYN-B2",
+      "kind": "trading-suspension",
+      "percentage": null,
+      "unit": null,
+      "polarity": "affirmed",
+      "modality": "factual",
+      "reportedOn": "2032-04-05",
+      "occurredOn": null
+    },
+    "citation": {
+      "sourceId": "SYN-D04",
+      "revision": "1",
+      "start": 16,
+      "end": 76,
+      "publisherId": "SYN-VENUE-REGISTER",
+      "publishedAt": "2032-04-05T10:00:00Z",
+      "availableAt": "2032-04-05T10:02:00Z",
+      "locator": "fixtures/synthetic.mjs#SYN-D04",
+      "quote": "SYN-B2 confirmed a trading suspension in its primary market.",
+      "canonicalText": "Exchange notice\nSYN-B2 confirmed a trading suspension in its primary market."
+    },
+    "checks": {
+      "structural": true,
+      "semantic": true,
+      "eligible": true
+    },
+    "effect": {
+      "scope": "portfolio",
+      "rule": "TRADING_SUSPENSION",
+      "description": "Set a suspended asset’s target to zero and reapply portfolio constraints."
+    }
+  },
+  "contradiction": null,
+  "processing": {
+    "claimNormalized": true,
+    "evidenceCandidatesChecked": 1,
+    "materialityEvaluated": true
+  },
+  "eligibleIndependentSourceIds": [
+    "SYN-D04"
+  ],
+  "before": {
+    "id": "2b91582db1d0af2d6d3cb55fb510fa5e9bb760834ed5f101ce911ca50f1973b7",
+    "probabilityBps": 5700,
+    "orderedWeights": [
+      [
+        "SYN-A1",
+        1500
+      ],
+      [
+        "SYN-B2",
+        1500
+      ],
+      [
+        "SYN-C3",
+        1500
+      ],
+      [
+        "SYN-D4",
+        1500
+      ],
+      [
+        "CASH",
+        4000
+      ]
+    ]
+  },
+  "after": {
+    "id": "73623f11c59e7ffb408680838b78668cf9dd4819a7d9b6340b868550a197d170",
+    "probabilityBps": 5700,
+    "orderedWeights": [
+      [
+        "SYN-A1",
+        2000
+      ],
+      [
+        "SYN-B2",
+        0
+      ],
+      [
+        "SYN-C3",
+        2000
+      ],
+      [
+        "SYN-D4",
+        2000
+      ],
+      [
+        "CASH",
+        4000
+      ]
+    ]
+  },
+  "appliedScope": "portfolio",
+  "executions": {
+    "analyst": 0,
+    "model": 0,
+    "optimizer": 1
+  }
+}

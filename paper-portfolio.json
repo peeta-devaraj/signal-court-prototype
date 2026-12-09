@@ -1,0 +1,264 @@
+{
+  "decisionId": "dafa1914115d7339fdae5405922369f176d0c9bbafbe22a127d7302da9c7fad9",
+  "dataMode": "synthetic fixture",
+  "runtime": "Deterministic rules. No live model calls.",
+  "cutoff": "2032-04-02T16:00:00Z",
+  "policy": {
+    "version": "SC01-project-policy-v1",
+    "issuerCapBps": 2000,
+    "sectorCapBps": 4000,
+    "grossCapBps": 8000,
+    "stressCeilingBps": 600,
+    "drawdownTriggerBps": 1000,
+    "broadShockBps": 1000,
+    "issuerShockBps": 2500,
+    "sectorShockBps": 2000,
+    "forecastMoveCapBps": 500
+  },
+  "orderedWeightsBps": [
+    [
+      "SYN-A1",
+      1500
+    ],
+    [
+      "SYN-B2",
+      1500
+    ],
+    [
+      "SYN-C3",
+      1500
+    ],
+    [
+      "SYN-D4",
+      1500
+    ],
+    [
+      "CASH",
+      4000
+    ]
+  ],
+  "portfolio": {
+    "weights": [
+      {
+        "assetId": "SYN-A1",
+        "sector": "Industrials",
+        "targetBps": 1500,
+        "requestedBps": 2000,
+        "referenceMark": {
+          "assetId": "SYN-A1",
+          "at": "2032-04-02T16:00:00Z",
+          "availableAt": "2032-04-02T16:00:00Z",
+          "close": 10000
+        },
+        "eligible": true
+      },
+      {
+        "assetId": "SYN-B2",
+        "sector": "Industrials",
+        "targetBps": 1500,
+        "requestedBps": 2000,
+        "referenceMark": {
+          "assetId": "SYN-B2",
+          "at": "2032-04-02T16:00:00Z",
+          "availableAt": "2032-04-02T16:00:00Z",
+          "close": 8350
+        },
+        "eligible": true
+      },
+      {
+        "assetId": "SYN-C3",
+        "sector": "Staples",
+        "targetBps": 1500,
+        "requestedBps": 2000,
+        "referenceMark": {
+          "assetId": "SYN-C3",
+          "at": "2032-04-02T16:00:00Z",
+          "availableAt": "2032-04-02T16:00:00Z",
+          "close": 6050
+        },
+        "eligible": true
+      },
+      {
+        "assetId": "SYN-D4",
+        "sector": "Utilities",
+        "targetBps": 1500,
+        "requestedBps": 2000,
+        "referenceMark": {
+          "assetId": "SYN-D4",
+          "at": "2032-04-02T16:00:00Z",
+          "availableAt": "2032-04-02T16:00:00Z",
+          "close": 12500
+        },
+        "eligible": true
+      }
+    ],
+    "cashBps": 4000,
+    "grossBps": 6000,
+    "sectorExposures": {
+      "Industrials": 3000,
+      "Staples": 1500,
+      "Utilities": 1500
+    },
+    "drawdown": {
+      "known": true,
+      "drawdownBps": 200,
+      "triggered": false,
+      "firstTriggeredAt": null
+    },
+    "stress": [
+      {
+        "label": "Broad market",
+        "shockBps": 1000,
+        "lossNumerator": 6000000,
+        "lossBps": 600,
+        "contributions": [
+          {
+            "assetId": "SYN-A1",
+            "lossNumerator": 1500000
+          },
+          {
+            "assetId": "SYN-B2",
+            "lossNumerator": 1500000
+          },
+          {
+            "assetId": "SYN-C3",
+            "lossNumerator": 1500000
+          },
+          {
+            "assetId": "SYN-D4",
+            "lossNumerator": 1500000
+          }
+        ]
+      },
+      {
+        "label": "Issuer SYN-A1",
+        "shockBps": 2500,
+        "lossNumerator": 3750000,
+        "lossBps": 375,
+        "contributions": [
+          {
+            "assetId": "SYN-A1",
+            "lossNumerator": 3750000
+          }
+        ]
+      },
+      {
+        "label": "Issuer SYN-B2",
+        "shockBps": 2500,
+        "lossNumerator": 3750000,
+        "lossBps": 375,
+        "contributions": [
+          {
+            "assetId": "SYN-B2",
+            "lossNumerator": 3750000
+          }
+        ]
+      },
+      {
+        "label": "Issuer SYN-C3",
+        "shockBps": 2500,
+        "lossNumerator": 3750000,
+        "lossBps": 375,
+        "contributions": [
+          {
+            "assetId": "SYN-C3",
+            "lossNumerator": 3750000
+          }
+        ]
+      },
+      {
+        "label": "Issuer SYN-D4",
+        "shockBps": 2500,
+        "lossNumerator": 3750000,
+        "lossBps": 375,
+        "contributions": [
+          {
+            "assetId": "SYN-D4",
+            "lossNumerator": 3750000
+          }
+        ]
+      },
+      {
+        "label": "Sector Industrials",
+        "shockBps": 2000,
+        "lossNumerator": 6000000,
+        "lossBps": 600,
+        "contributions": [
+          {
+            "assetId": "SYN-A1",
+            "lossNumerator": 3000000
+          },
+          {
+            "assetId": "SYN-B2",
+            "lossNumerator": 3000000
+          }
+        ]
+      },
+      {
+        "label": "Sector Staples",
+        "shockBps": 2000,
+        "lossNumerator": 3000000,
+        "lossBps": 300,
+        "contributions": [
+          {
+            "assetId": "SYN-C3",
+            "lossNumerator": 3000000
+          }
+        ]
+      },
+      {
+        "label": "Sector Utilities",
+        "shockBps": 2000,
+        "lossNumerator": 3000000,
+        "lossBps": 300,
+        "contributions": [
+          {
+            "assetId": "SYN-D4",
+            "lossNumerator": 3000000
+          }
+        ]
+      }
+    ],
+    "worstLossBps": 600,
+    "checks": {
+      "issuer": true,
+      "sector": true,
+      "gross": true,
+      "cash": true,
+      "stress": true,
+      "drawdown": true
+    },
+    "allocation": {
+      "basketSize": 4,
+      "equalTargetBps": 2000,
+      "preStressGrossBps": 8000,
+      "preStressWeights": [
+        [
+          "SYN-A1",
+          2000
+        ],
+        [
+          "SYN-B2",
+          2000
+        ],
+        [
+          "SYN-C3",
+          2000
+        ],
+        [
+          "SYN-D4",
+          2000
+        ]
+      ],
+      "limitingScenarios": [
+        "Broad market",
+        "Sector Industrials"
+      ],
+      "stressRetainedFraction": 0.75
+    },
+    "worstPreScaleLossBps": 800,
+    "markConvention": "Synthetic closing levels in fixture units, available at the frozen cutoff. Targets are unfilled.",
+    "fillStatus": "UNFILLED_TARGETS",
+    "suspended": []
+  }
+}

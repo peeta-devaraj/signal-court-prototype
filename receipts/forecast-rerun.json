@@ -1,0 +1,137 @@
+{
+  "id": "f6decbdf1ab3bc162d003261f83440673de013ad963e3ceabe85e521cda145f2",
+  "type": "accepted-rerun",
+  "sequence": 1,
+  "dataMode": "synthetic fixture",
+  "runtime": "Deterministic rules. No live model calls.",
+  "datasetHash": "e3b331a1b78570c5eb6a83c52725c2f22e15e7c8d4ac3ead2f9be7b13985b24b",
+  "policyHash": "b4b5cb1cc8669baa96a222744d4ffe20386665897a19466a9dbe83d178d9e26a",
+  "originalId": "dafa1914115d7339fdae5405922369f176d0c9bbafbe22a127d7302da9c7fad9",
+  "forecastCutoff": "2032-04-02T16:00:00Z",
+  "evidenceReviewAt": "2032-04-06T16:00:00Z",
+  "input": {
+    "text": "SYN-A1 confirmed a binding order cancellation of 18% of committed backlog.",
+    "hash": "ce6af8778fd8640fee7f20f8217a33622277e2674abcad0be4500f9d653f799e",
+    "provenance": "Unverified paste",
+    "kind": "free-text"
+  },
+  "accepted": true,
+  "reason": "ADMITTED",
+  "interpretation": {
+    "claim": {
+      "assetId": "SYN-A1",
+      "kind": "order-cancellation",
+      "percentage": 18,
+      "unit": "percent-of-committed-backlog",
+      "polarity": "affirmed",
+      "modality": "factual",
+      "reportedOn": null,
+      "occurredOn": null
+    },
+    "reason": "INTERPRETED"
+  },
+  "verificationExecutions": [],
+  "verification": {
+    "id": "SYN-A1/order-cancellation/18/percent-of-committed-backlog/affirmed/factual/-",
+    "claim": {
+      "assetId": "SYN-A1",
+      "kind": "order-cancellation",
+      "percentage": 18,
+      "unit": "percent-of-committed-backlog",
+      "polarity": "affirmed",
+      "modality": "factual",
+      "reportedOn": "2032-04-05",
+      "occurredOn": null
+    },
+    "citation": {
+      "sourceId": "SYN-D03",
+      "revision": "1",
+      "start": 16,
+      "end": 90,
+      "publisherId": "SYN-ISSUER-REGISTER",
+      "publishedAt": "2032-04-05T09:00:00Z",
+      "availableAt": "2032-04-05T09:08:00Z",
+      "locator": "fixtures/synthetic.mjs#SYN-D03",
+      "quote": "SYN-A1 confirmed a binding order cancellation of 18% of committed backlog.",
+      "canonicalText": "Contract update\nSYN-A1 confirmed a binding order cancellation of 18% of committed backlog.\nThe cancellation is effective immediately."
+    },
+    "checks": {
+      "structural": true,
+      "semantic": true,
+      "eligible": true
+    },
+    "effect": {
+      "scope": "forecast",
+      "moveBps": -500,
+      "rule": "BINDING_ORDER_CANCELLATION",
+      "description": "A binding cancellation of at least 10% of committed backlog lowers the forecast by up to 5 points."
+    }
+  },
+  "contradiction": null,
+  "processing": {
+    "claimNormalized": true,
+    "evidenceCandidatesChecked": 1,
+    "materialityEvaluated": true
+  },
+  "eligibleIndependentSourceIds": [
+    "SYN-D03"
+  ],
+  "before": {
+    "id": "dafa1914115d7339fdae5405922369f176d0c9bbafbe22a127d7302da9c7fad9",
+    "probabilityBps": 6000,
+    "orderedWeights": [
+      [
+        "SYN-A1",
+        1500
+      ],
+      [
+        "SYN-B2",
+        1500
+      ],
+      [
+        "SYN-C3",
+        1500
+      ],
+      [
+        "SYN-D4",
+        1500
+      ],
+      [
+        "CASH",
+        4000
+      ]
+    ]
+  },
+  "after": {
+    "id": "2b91582db1d0af2d6d3cb55fb510fa5e9bb760834ed5f101ce911ca50f1973b7",
+    "probabilityBps": 5700,
+    "orderedWeights": [
+      [
+        "SYN-A1",
+        1500
+      ],
+      [
+        "SYN-B2",
+        1500
+      ],
+      [
+        "SYN-C3",
+        1500
+      ],
+      [
+        "SYN-D4",
+        1500
+      ],
+      [
+        "CASH",
+        4000
+      ]
+    ]
+  },
+  "appliedScope": "forecast",
+  "executions": {
+    "analyst": 1,
+    "model": 0,
+    "optimizer": 0
+  }
+}

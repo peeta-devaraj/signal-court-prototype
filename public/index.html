@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Signal Court</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.mjs" type="module"></script>
+</head>
+<body>
+  <header class="bar">
+    <div class="wrap masthead">
+      <h1>Signal Court</h1>
+      <div class="mode"><strong id="data-mode">Synthetic engineering demonstration</strong><span id="runtime-mode">Deterministic rules · No live model</span></div>
+    </div>
+  </header>
+  <main class="wrap">
+    <p id="app-status" role="status">Opening the local desk…</p>
+    <button type="button" id="recover-review" class="secondary" hidden>Start a new baseline review</button>
+    <div id="desk" hidden>
+      <div class="actions"><button type="button" id="switch-mode" class="secondary">Open Infosys market replay</button></div>
+      <section class="forecast" aria-labelledby="question">
+        <div>
+          <h2 id="question"></h2>
+          <p id="replay-disclosure" hidden>Retrospective case reconstructed after the October 2026 outcome window. Forecast arithmetic is deterministic and uncalibrated.</p>
+          <p id="resolution"></p>
+          <dl class="clocks" id="clocks"></dl>
+        </div>
+        <dl class="probabilities">
+          <div><dt>Baseline</dt><dd id="baseline"></dd><dd id="baseline-note" class="proba-note"></dd></div>
+          <div><dt id="probability-label">Current commitment</dt><dd id="probability"></dd><dd id="commit-note" class="proba-note"></dd></div>
+        </dl>
+      </section>
+      <div class="columns">
+        <div class="stack">
+          <section class="card" aria-labelledby="feed-title">
+            <h2 id="feed-title">Review a feed item</h2>
+            <p id="feed-note">Every paste starts unverified. The desk checks the claim against its independent sources.</p>
+            <div id="review-inputs" class="review-inputs">
+            <form id="feed-form">
+              <h3>Free-text review</h3>
+              <label for="example">Load a fixture example</label>
+              <select id="example"><option value="">Choose an example</option></select>
+              <label for="feed">Feed item</label>
+              <textarea id="feed" rows="3" maxlength="2000" required placeholder="Paste one claim or load an example."></textarea>
+              <div class="actions"><button id="rerun" type="submit">Review and rerun</button></div>
+            </form>
+            <form id="clarification-form" aria-labelledby="structured-title" hidden>
+              <h3 id="structured-title">Structured guidance</h3>
+              <p id="clarification-note" class="muted" hidden></p>
+              <button id="clear-clarification" type="button" class="secondary" hidden>Remove clarification link</button>
+              <div class="guidance-fields">
+                <div><label for="guidance-issuer">Issuer symbol</label><input id="guidance-issuer" maxlength="12" placeholder="INFY" required></div>
+                <div><label for="guidance-period">Fiscal period</label><input id="guidance-period" maxlength="4" placeholder="FY27" required></div>
+                <div class="full-field"><label for="guidance-metric">Metric</label><select id="guidance-metric" required>
+                  <option value="">Select metric</option><option value="revenue-guidance">Constant-currency revenue growth</option><option value="margin-guidance">Operating margin</option>
+                </select></div>
+                <div class="full-field"><label for="guidance-units">Units</label><select id="guidance-units" required>
+                  <option value="">Select units</option><option value="percent">Percent</option><option value="basis-points">Basis points</option>
+                </select></div>
+                <div><label for="guidance-low">Lower bound</label><input type="number" id="guidance-low" min="0" max="10000" step=".01" required></div>
+                <div><label for="guidance-high">Upper bound</label><input type="number" id="guidance-high" min="0" max="10000" step=".01" required></div>
+              </div>
+              <label class="confirmation"><input type="checkbox" id="guidance-confirm" required> I am submitting this range as a separate affirmative disclosure.</label>
+              <div class="actions"><button type="submit" id="submit-guidance" class="secondary">Review structured claim</button></div>
+            </form>
+            </div>
+            <div class="actions"><button id="reset-review" type="button" class="secondary">Start new review</button></div>
+            <p id="notice" role="status"></p>
+            <section id="comparison" hidden aria-labelledby="result-heading">
+              <h3 id="result-heading" aria-live="polite"></h3>
+              <p id="result-summary"></p>
+              <p id="result-executions" class="muted"></p>
+              <button type="button" id="clarify-rejected" class="secondary" hidden>Start a separate clarification</button>
+              <div id="weight-comparison"></div>
+              <div id="result-citation"></div>
+              <button type="button" id="download-rerun" class="secondary">Download displayed review receipt</button>
+            </section>
+          </section>
+          <section class="card" aria-labelledby="analysts-title">
+            <h2 id="analysts-title">Analysts and judge</h2>
+            <p id="model-meta" class="muted"></p>
+            <div id="proposals"></div>
+            <p id="disagreement"></p>
+            <details><summary>Structured challenges</summary><div id="challenges"></div></details>
+            <h3>Judge’s ruling</h3>
+            <p id="judge"></p>
+            <p id="arithmetic" class="muted"></p>
+            <p id="uncertainty" class="muted"></p>
+            <div id="sources"></div>
+          </section>
+        </div>
+        <div class="stack">
+          <section id="market-sources" class="card" aria-labelledby="market-title" hidden>
+            <h2 id="market-title">Historical data sources</h2>
+            <p id="market-summary"></p>
+            <details><summary>Eligible baseline windows and source notes</summary><div id="market-details"></div></details>
+            <div class="actions"><button class="secondary" type="button" id="refresh-market">Refresh benchmark source</button><button class="secondary" type="button" id="reopen-market">Open fresh replay</button></div>
+            <p class="muted">Open a fresh replay after a successful download or new local import. Reset restores the current replay’s original inputs.</p>
+            <p id="refresh-market-status" role="status"></p>
+          </section>
+          <section class="card" aria-labelledby="paper-title">
+            <h2 id="paper-title">Paper portfolio</h2>
+            <p id="mark-note"></p>
+            <div id="paper"></div>
+            <h3>Project risk policy</h3>
+            <div id="constraints"></div>
+            <h3>How weights were sized</h3>
+            <p id="allocation-explanation"></p>
+            <h3>Stress tests</h3>
+            <p id="worst"></p>
+            <details><summary>All stress scenarios</summary><div id="stress"></div></details>
+          </section>
+          <section class="card" aria-labelledby="receipts-title">
+            <h2 id="receipts-title">Receipts and checks</h2>
+            <p id="persistence-note">Reviews survive refresh in this tab while the local server is running. Starting a new review resets the active history.</p>
+            <p id="receipt-id" class="muted"></p>
+            <p id="session-executions" class="muted"></p>
+            <div class="actions">
+              <button type="button" id="download-original" class="secondary">Download original decision</button>
+              <button type="button" id="download-rejections" class="secondary" disabled>Download rejection log</button>
+              <button type="button" id="download-history" class="secondary" disabled>Download review history</button>
+            </div>
+            <details><summary>Review receipts (<span id="review-count">0</span>)</summary><ol id="review-history"></ol></details>
+            <details><summary>Rejected feed items (<span id="rejection-count">0</span>)</summary><ol id="rejections"></ol></details>
+            <details id="diagnostics"><summary>Fixture diagnostics for T05–T07</summary><div id="diagnostics-content" class="muted"></div></details>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer class="wrap">Research and education only. Paper targets. No investment advice or return claims.</footer>
+</body>
+</html>
