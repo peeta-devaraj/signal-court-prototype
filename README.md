@@ -1,3 +1,6 @@
+> [!NOTE]
+> **Archived early prototype.** The finished version is [signal-court](https://github.com/peeta-devaraj/signal-court).
+
 # Signal Court
 
 Signal Court is a local market-research prototype for examining a forecast, its sources and its paper risk limits. It keeps the original decision and records every review separately, so a claim can be investigated without altering a decision when the evidence is missing or contradictory.
